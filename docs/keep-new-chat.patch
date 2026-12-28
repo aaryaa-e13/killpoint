@@ -1,0 +1,63 @@
+diff --git a/server/newchatkill.test.ts b/server/newchatkill.test.ts
+new file mode 100644
+index 0000000..9781b18
+--- /dev/null
++++ b/server/newchatkill.test.ts
+@@ -0,0 +1,26 @@
++// A new chat is on disk before anyone hears of it: a hard kill (out of memory, kill -9) right after the service
++// accepted it must not lose it. tasks.json is the only list of chats a restart reads; the events file alone does not
++// bring a chat back.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++
++test('a hard kill right after a new chat keeps the chat', () => {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'td-newchatkill-'));
++  try {
++    const code = `
++      const store = await import(${JSON.stringify(path.join(import.meta.dirname, 'store.ts'))});
++      store.createTask({ id: '0a1b2c3d', prompt: 'hello', cwd: '/', model: 'm' });
++      process.kill(process.pid, 'SIGKILL');
++    `;
++    const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { env: { ...process.env, HOME: dir, TASKDESK_DATA: path.join(dir, 'data') }, encoding: 'utf8' });
++    assert.equal(r.signal, 'SIGKILL', r.stderr);
++    const saved = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'tasks.json'), 'utf8')) as { id: string }[];
++    assert.deepEqual(saved.map((t) => t.id), ['0a1b2c3d']);
++  } finally {
++    fs.rmSync(dir, { recursive: true, force: true });
++  }
++});
+diff --git a/server/runner.ts b/server/runner.ts
+index c6c4198..07ce1cd 100644
+--- a/server/runner.ts
++++ b/server/runner.ts
+@@ -8419,7 +8419,11 @@ export function recover() {
+       // The service stopped while Dreamshift chose the folder or place of a new task (that step lives only in memory):
+       // start it now where it is, else it stays in Working without a session for good.
+       addEvent(t.id, { kind: 'status', text: 'Dreamshift restarted before this chat started: it starts in the folder it has now.' });
+-      void send(t.id, t.prompt, 'continue', 'person', undefined, { person: t.createdBy?.kind === 'person' ? t.createdBy.person : (t.owner ?? null) });
++      // Its first message can be in the chat already (a hard kill before the session was saved): that row goes to the
++      // agent. send() would put the message into the chat a second time.
++      const first = getEvents(t.id).find((e): e is Extract<ChatEvent, { kind: 'user' }> => e.kind === 'user' && e.by === 'person' && !e.explain);
++      if (first) void deliver(t, first, first.text, first.text, first.mode ?? 'continue', 'person', undefined, first.person ?? null, {});
++      else void send(t.id, t.prompt, 'continue', 'person', undefined, { person: t.createdBy?.kind === 'person' ? t.createdBy.person : (t.owner ?? null) });
+       continue;
+     }
+     if (waitingForRetry(t)) {
+diff --git a/server/store.ts b/server/store.ts
+index 53a0b57..4285b2a 100644
+--- a/server/store.ts
++++ b/server/store.ts
+@@ -755,6 +755,9 @@ export function createTask(input: { id?: string; prompt: string; cwd: string; mo
+   byId.set(task.id, task);
+   deleted.delete(task.id);
+   save(task.id);
++  // On disk before anyone hears of it: tasks.json is the only list of chats a restart reads, so a hard kill within the
++  // save timer's second would lose a chat the app was already told about.
++  flushTasks();
+   emit({ type: 'task', task });
+   return task;
+ }

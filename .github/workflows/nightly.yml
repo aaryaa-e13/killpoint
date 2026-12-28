@@ -1,0 +1,29 @@
+# Sweeps Dreamshift's newest code every night, one job per chat. The results are kept as artifacts for 14 days.
+name: Nightly sweep
+on:
+  schedule: [{ cron: '17 2 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { chat: [new, reply, question, busy, repeat, tool] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: killpoint }
+      - uses: actions/checkout@v4
+        with: { repository: dreamshiftdev/dreamshift, path: dreamshift }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: corepack enable pnpm && pnpm install --frozen-lockfile
+        working-directory: dreamshift
+      - run: node src/sweep.ts --chats ${{ matrix.chat }} --jobs 4 --name nightly
+        working-directory: killpoint
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-${{ matrix.chat }}
+          path: killpoint/runs/nightly/summary.json
+          retention-days: 14

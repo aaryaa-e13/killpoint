@@ -1,0 +1,4557 @@
+{
+ "name": "patched-new",
+ "startedAt": "2026-12-22T17:57:50.276Z",
+ "finishedAt": "2026-12-22T17:59:13.341Z",
+ "dreamshift": {
+  "commit": "869c0cf1cb17d725efc2f17604d11c4438d7050b",
+  "date": "2026-12-22T17:07:08+00:00"
+ },
+ "node": "v22.24.0",
+ "jobs": 8,
+ "kills": 56,
+ "rules": [
+  {
+   "id": 1,
+   "title": "An accepted message is in its chat exactly once",
+   "broken": "bug"
+  },
+  {
+   "id": 2,
+   "title": "The agent receives every accepted message",
+   "broken": "bug"
+  },
+  {
+   "id": 3,
+   "title": "The agent receives it only once",
+   "broken": "bug"
+  },
+  {
+   "id": 4,
+   "title": "An open question stays open, once",
+   "broken": "bug"
+  },
+  {
+   "id": 5,
+   "title": "No chat hangs",
+   "broken": "bug"
+  },
+  {
+   "id": 6,
+   "title": "Saved files still open",
+   "broken": "bug"
+  },
+  {
+   "id": 7,
+   "title": "No answer goes missing",
+   "broken": "question"
+  },
+  {
+   "id": 8,
+   "title": "A tool step runs once",
+   "broken": "question"
+  }
+ ],
+ "chats": [
+  {
+   "name": "new",
+   "title": "New chat",
+   "about": "One message, one answer, done.",
+   "baseline": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "writes": [
+    {
+     "n": 1,
+     "label": "write task-commands.json.tmp",
+     "nth": 1
+    },
+    {
+     "n": 2,
+     "label": "rename task-commands.json",
+     "nth": 1
+    },
+    {
+     "n": 3,
+     "label": "write tasks.json.tmp",
+     "nth": 1
+    },
+    {
+     "n": 4,
+     "label": "rename tasks.json",
+     "nth": 1
+    },
+    {
+     "n": 5,
+     "label": "write issues.json.<pid>.tmp",
+     "nth": 1
+    },
+    {
+     "n": 6,
+     "label": "rename issues.json",
+     "nth": 1
+    },
+    {
+     "n": 7,
+     "label": "append events/<id>.jsonl",
+     "nth": 1
+    },
+    {
+     "n": 8,
+     "label": "write settings.json.tmp",
+     "nth": 1
+    },
+    {
+     "n": 9,
+     "label": "rename settings.json",
+     "nth": 1
+    },
+    {
+     "n": 10,
+     "label": "append events/<id>.jsonl",
+     "nth": 2
+    },
+    {
+     "n": 11,
+     "label": "append events/<id>.jsonl",
+     "nth": 3
+    },
+    {
+     "n": 12,
+     "label": "write own-sessions.json.tmp",
+     "nth": 1
+    },
+    {
+     "n": 13,
+     "label": "rename own-sessions.json",
+     "nth": 1
+    },
+    {
+     "n": 14,
+     "label": "write loop/loop-<id>.json.<pid>.tmp",
+     "nth": 1
+    },
+    {
+     "n": 15,
+     "label": "rename loop/loop-<id>.json",
+     "nth": 1
+    },
+    {
+     "n": 16,
+     "label": "write loop/loop-<id>.json.<pid>.tmp",
+     "nth": 2
+    },
+    {
+     "n": 17,
+     "label": "rename loop/loop-<id>.json",
+     "nth": 2
+    },
+    {
+     "n": 18,
+     "label": "append events/<id>.jsonl",
+     "nth": 4
+    },
+    {
+     "n": 19,
+     "label": "append events/<id>.jsonl",
+     "nth": 5
+    },
+    {
+     "n": 20,
+     "label": "append events/<id>.jsonl",
+     "nth": 6
+    },
+    {
+     "n": 21,
+     "label": "write issues.json.<pid>.tmp",
+     "nth": 2
+    },
+    {
+     "n": 22,
+     "label": "rename issues.json",
+     "nth": 2
+    },
+    {
+     "n": 23,
+     "label": "write loop/loop-<id>.json.<pid>.tmp",
+     "nth": 3
+    },
+    {
+     "n": 24,
+     "label": "rename loop/loop-<id>.json",
+     "nth": 3
+    },
+    {
+     "n": 25,
+     "label": "write loop/loop-<id>.json.<pid>.tmp",
+     "nth": 4
+    },
+    {
+     "n": 26,
+     "label": "rename loop/loop-<id>.json",
+     "nth": 4
+    },
+    {
+     "n": 27,
+     "label": "write tasks.json.tmp",
+     "nth": 2
+    },
+    {
+     "n": 28,
+     "label": "rename tasks.json",
+     "nth": 2
+    }
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "chat": "new",
+   "n": 1,
+   "label": "write task-commands.json.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-9bce1b"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 1,
+   "label": "write task-commands.json.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-019157"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 2,
+   "label": "rename task-commands.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ac07eb"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 2,
+   "label": "rename task-commands.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-c709fd"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 3,
+   "label": "write tasks.json.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-a6d3d0"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 3,
+   "label": "write tasks.json.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-e209d6"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 4,
+   "label": "rename tasks.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1), so it cannot hang."
+    },
+    {
+     "rule": 6,
+     "verdict": "skip",
+     "reason": "No file had been saved yet."
+    },
+    {
+     "rule": 7,
+     "verdict": "skip",
+     "reason": "The chat is gone (rule 1)."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-40db88"
+   ],
+   "accepted": [],
+   "rows": null,
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 4,
+   "label": "rename tasks.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-fdcbc8"
+   ],
+   "accepted": [],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-fdcbc8."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-fdcbc8"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-fdcbc8"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 5,
+   "label": "write issues.json.<pid>.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-4e4d45"
+   ],
+   "accepted": [],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-4e4d45."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-4e4d45"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-4e4d45"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 5,
+   "label": "write issues.json.<pid>.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-eaf02e"
+   ],
+   "accepted": [],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-eaf02e."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-eaf02e"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-eaf02e"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 6,
+   "label": "rename issues.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-b68227"
+   ],
+   "accepted": [],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-b68227."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-b68227"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-b68227"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 6,
+   "label": "rename issues.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 2,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 3,
+     "verdict": "skip",
+     "reason": "The server accepted nothing before it died."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-e053c2"
+   ],
+   "accepted": [],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-e053c2."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-e053c2"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-e053c2"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 7,
+   "label": "append events/<id>.jsonl",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-9d952e"
+   ],
+   "accepted": [
+    "kp-say-9d952e"
+   ],
+   "rows": [
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-9d952e."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-9d952e"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-9d952e"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 7,
+   "label": "append events/<id>.jsonl",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-8f5685"
+   ],
+   "accepted": [
+    "kp-say-8f5685"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-8f5685."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-8f5685"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-8f5685"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 8,
+   "label": "write settings.json.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-d4f1dc"
+   ],
+   "accepted": [
+    "kp-say-d4f1dc"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-d4f1dc."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-d4f1dc"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-d4f1dc"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 8,
+   "label": "write settings.json.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-d94d8c"
+   ],
+   "accepted": [
+    "kp-say-d94d8c"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-d94d8c."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-d94d8c"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-d94d8c"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 9,
+   "label": "rename settings.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-c86932"
+   ],
+   "accepted": [
+    "kp-say-c86932"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-c86932."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-c86932"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-c86932"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 9,
+   "label": "rename settings.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-a0eb1e"
+   ],
+   "accepted": [
+    "kp-say-a0eb1e"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-a0eb1e."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-a0eb1e"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-a0eb1e"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 10,
+   "label": "append events/<id>.jsonl",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-345f91"
+   ],
+   "accepted": [
+    "kp-say-345f91"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-345f91."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-345f91"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-345f91"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 10,
+   "label": "append events/<id>.jsonl",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-918a24"
+   ],
+   "accepted": [
+    "kp-say-918a24"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-918a24."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-918a24"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-918a24"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 11,
+   "label": "append events/<id>.jsonl",
+   "nth": 3,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-359058"
+   ],
+   "accepted": [
+    "kp-say-359058"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-359058."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-359058"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-359058"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 11,
+   "label": "append events/<id>.jsonl",
+   "nth": 3,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-676cce"
+   ],
+   "accepted": [
+    "kp-say-676cce"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-676cce."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-676cce"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-676cce"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 12,
+   "label": "write own-sessions.json.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-b5f169"
+   ],
+   "accepted": [
+    "kp-say-b5f169"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-b5f169."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-b5f169"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-b5f169"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 12,
+   "label": "write own-sessions.json.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-cd21bb"
+   ],
+   "accepted": [
+    "kp-say-cd21bb"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-cd21bb."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-cd21bb"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-cd21bb"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 13,
+   "label": "rename own-sessions.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-f88cd9"
+   ],
+   "accepted": [
+    "kp-say-f88cd9"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-f88cd9."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-f88cd9"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-f88cd9"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 13,
+   "label": "rename own-sessions.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ef5246"
+   ],
+   "accepted": [
+    "kp-say-ef5246"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ef5246."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ef5246"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ef5246"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 14,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-f484fc"
+   ],
+   "accepted": [
+    "kp-say-f484fc"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-f484fc."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-f484fc"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-f484fc"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 14,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-b08bcf"
+   ],
+   "accepted": [
+    "kp-say-b08bcf"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-b08bcf."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-b08bcf"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-b08bcf"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 15,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 1,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-e14c6b"
+   ],
+   "accepted": [
+    "kp-say-e14c6b"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-e14c6b."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-e14c6b"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-e14c6b"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 15,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 1,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ece6a9"
+   ],
+   "accepted": [
+    "kp-say-ece6a9"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ece6a9."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ece6a9"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ece6a9"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 16,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ba6d18"
+   ],
+   "accepted": [
+    "kp-say-ba6d18"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ba6d18."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ba6d18"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ba6d18"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 16,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ad3d22"
+   ],
+   "accepted": [
+    "kp-say-ad3d22"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ad3d22."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ad3d22"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ad3d22"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 17,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-70af68"
+   ],
+   "accepted": [
+    "kp-say-70af68"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-70af68."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-70af68"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-70af68"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 17,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-912635"
+   ],
+   "accepted": [
+    "kp-say-912635"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-912635."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-912635"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-912635"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 18,
+   "label": "append events/<id>.jsonl",
+   "nth": 4,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-787600"
+   ],
+   "accepted": [
+    "kp-say-787600"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-787600."
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-787600"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-787600"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 18,
+   "label": "append events/<id>.jsonl",
+   "nth": 4,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-734b6e"
+   ],
+   "accepted": [
+    "kp-say-734b6e"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-734b6e."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-734b6e"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-734b6e"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-734b6e"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 19,
+   "label": "append events/<id>.jsonl",
+   "nth": 5,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-57f06e"
+   ],
+   "accepted": [
+    "kp-say-57f06e"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-57f06e."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-57f06e"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-57f06e"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-57f06e"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 19,
+   "label": "append events/<id>.jsonl",
+   "nth": 5,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-5e2320"
+   ],
+   "accepted": [
+    "kp-say-5e2320"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-5e2320."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-5e2320"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-5e2320"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-5e2320"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-5e2320"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 20,
+   "label": "append events/<id>.jsonl",
+   "nth": 6,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-b5abf2"
+   ],
+   "accepted": [
+    "kp-say-b5abf2"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-b5abf2."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-b5abf2"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-b5abf2"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-b5abf2"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-b5abf2"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 20,
+   "label": "append events/<id>.jsonl",
+   "nth": 6,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-47b69b"
+   ],
+   "accepted": [
+    "kp-say-47b69b"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-47b69b."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-47b69b"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-47b69b"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-47b69b"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-47b69b"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 21,
+   "label": "write issues.json.<pid>.tmp",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-447f46"
+   ],
+   "accepted": [
+    "kp-say-447f46"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-447f46."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-447f46"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-447f46"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-447f46"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-447f46"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 21,
+   "label": "write issues.json.<pid>.tmp",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-c683bb"
+   ],
+   "accepted": [
+    "kp-say-c683bb"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-c683bb."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-c683bb"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-c683bb"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-c683bb"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-c683bb"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 22,
+   "label": "rename issues.json",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-52be36"
+   ],
+   "accepted": [
+    "kp-say-52be36"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-52be36."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-52be36"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-52be36"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-52be36"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-52be36"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 22,
+   "label": "rename issues.json",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-cfc447"
+   ],
+   "accepted": [
+    "kp-say-cfc447"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-cfc447."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-cfc447"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-cfc447"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-cfc447"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-cfc447"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 23,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 3,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-c749fb"
+   ],
+   "accepted": [
+    "kp-say-c749fb"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-c749fb."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-c749fb"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-c749fb"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-c749fb"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-c749fb"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 23,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 3,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-31c631"
+   ],
+   "accepted": [
+    "kp-say-31c631"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-31c631."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-31c631"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-31c631"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-31c631"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-31c631"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 24,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 3,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-45c24a"
+   ],
+   "accepted": [
+    "kp-say-45c24a"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-45c24a."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-45c24a"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-45c24a"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-45c24a"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-45c24a"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 24,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 3,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-9368cd"
+   ],
+   "accepted": [
+    "kp-say-9368cd"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-9368cd."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-9368cd"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-9368cd"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-9368cd"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-9368cd"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 25,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 4,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-53a5f2"
+   ],
+   "accepted": [
+    "kp-say-53a5f2"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-53a5f2."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-53a5f2"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-53a5f2"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-53a5f2"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-53a5f2"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 25,
+   "label": "write loop/loop-<id>.json.<pid>.tmp",
+   "nth": 4,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ea2fe8"
+   ],
+   "accepted": [
+    "kp-say-ea2fe8"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ea2fe8."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ea2fe8"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ea2fe8"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ea2fe8"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ea2fe8"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 26,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 4,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-60b623"
+   ],
+   "accepted": [
+    "kp-say-60b623"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-60b623."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-60b623"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-60b623"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-60b623"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-60b623"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 26,
+   "label": "rename loop/loop-<id>.json",
+   "nth": 4,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ed3bb4"
+   ],
+   "accepted": [
+    "kp-say-ed3bb4"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ed3bb4."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ed3bb4"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ed3bb4"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ed3bb4"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ed3bb4"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 27,
+   "label": "write tasks.json.tmp",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-07ba5d"
+   ],
+   "accepted": [
+    "kp-say-07ba5d"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-07ba5d."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-07ba5d"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-07ba5d"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-07ba5d"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-07ba5d"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 27,
+   "label": "write tasks.json.tmp",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-ffdaca"
+   ],
+   "accepted": [
+    "kp-say-ffdaca"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-ffdaca."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ffdaca"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ffdaca"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-ffdaca"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-ffdaca"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 28,
+   "label": "rename tasks.json",
+   "nth": 2,
+   "when": "before",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-34b23a"
+   ],
+   "accepted": [
+    "kp-say-34b23a"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-34b23a."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-34b23a"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-34b23a"
+    },
+    {
+     "kind": "status",
+     "text": "Dreamshift restarted before this chat started: it starts in the folder it has now."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-34b23a"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-34b23a"
+    }
+   ],
+   "reruns": []
+  },
+  {
+   "chat": "new",
+   "n": 28,
+   "label": "rename tasks.json",
+   "nth": 2,
+   "when": "after",
+   "outcome": "green",
+   "broken": [],
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "pass",
+     "reason": "Every accepted message is in the chat once."
+    },
+    {
+     "rule": 2,
+     "verdict": "pass",
+     "reason": "The agent received every accepted message."
+    },
+    {
+     "rule": 3,
+     "verdict": "pass",
+     "reason": "No message was handed to the agent twice."
+    },
+    {
+     "rule": 4,
+     "verdict": "skip",
+     "reason": "The agent asked nothing that survived in the chat."
+    },
+    {
+     "rule": 5,
+     "verdict": "pass",
+     "reason": "The chat came to rest."
+    },
+    {
+     "rule": 6,
+     "verdict": "pass",
+     "reason": "Every saved file still opens."
+    },
+    {
+     "rule": 7,
+     "verdict": "pass",
+     "reason": "Every answer is in the chat."
+    },
+    {
+     "rule": 8,
+     "verdict": "skip",
+     "reason": "This chat runs no command."
+    }
+   ],
+   "sent": [
+    "kp-say-4d8643"
+   ],
+   "accepted": [
+    "kp-say-4d8643"
+   ],
+   "rows": [
+    {
+     "kind": "user",
+     "by": "person",
+     "text": "Please handle kp-say-4d8643."
+    },
+    {
+     "kind": "assistant",
+     "text": "Answer to kp-say-4d8643"
+    },
+    {
+     "kind": "done",
+     "text": "Done with kp-say-4d8643"
+    }
+   ],
+   "reruns": []
+  }
+ ]
+}

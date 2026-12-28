@@ -1,0 +1,23 @@
+{
+  "name": "killpoint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A crash tester for Dreamshift: kills the server at every save, restarts it, and checks that no message was lost, repeated or stuck.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "once": "node src/run.ts",
+    "sweep": "node src/sweep.ts",
+    "compare": "node src/compare.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "page": "node -e \"const f=process.argv[1]; if(!f) throw new Error('npm run page -- runs/<sweep>/summary.json'); require('fs').copyFileSync(f,'web/public/results.json')\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
