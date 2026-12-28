@@ -34,3 +34,15 @@ test('--out never touches a folder that already holds something', (t) => {
   assert.deepEqual(fs.readdirSync(dir), ['mine.txt']);
   assert.equal(fs.readFileSync(path.join(dir, 'mine.txt'), 'utf8'), 'keep me');
 });
+
+test('an empty --out is refused and deletes nothing', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'killpoint-out-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(dir, 'mine.txt'), 'keep me');
+  for (const out of ['', ' ']) {
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'src/run.ts'), `--out=${out}`], { encoding: 'utf8', timeout: 20_000, cwd: dir });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /--out needs a folder name/);
+    assert.deepEqual(fs.readdirSync(dir), ['mine.txt']);
+  }
+});
