@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { positiveInteger } from './args.ts';
 import { CHATS } from './chats/index.ts';
 import type { Chat } from './chats/chat.ts';
 import { playOnce, writesOf, type Result, type Write } from './play.ts';
@@ -37,7 +38,7 @@ function rowsIn(dir: string): Cell['rows'] {
 
 async function main() {
   const { values: o } = parseArgs({ options: { jobs: { type: 'string', default: '4' }, chats: { type: 'string' }, name: { type: 'string', default: new Date().toISOString().slice(0, 16).replace(/[-:]/g, '') } } });
-  const jobs = Number(o.jobs);
+  const jobs = positiveInteger('--jobs', o.jobs);
   const chats = o.chats ? o.chats.split(',').map((n) => CHATS.find((c) => c.name === n) ?? die(`No chat "${n}"`)) : CHATS;
   const out = path.join(ROOT, 'runs', o.name);
   if (fs.existsSync(out)) die(`${out} exists already. Give this sweep another --name.`);

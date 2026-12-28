@@ -38,7 +38,7 @@ function savedFiles(data: string, chatId: string, when: string): Evidence['files
 
 export async function playOnce(chat: Chat, dir: string, kill: KillAt | null): Promise<Result> {
   const started = Date.now();
-  fs.rmSync(dir, { recursive: true, force: true });
+  if (fs.existsSync(dir) && fs.readdirSync(dir).length) throw new Error(`${dir} is not empty. Killpoint only writes to a new or empty folder.`);
   fs.mkdirSync(dir, { recursive: true });
   const server = new Server(dir);
   const model = new FakeModel(path.join(dir, 'model.jsonl'));

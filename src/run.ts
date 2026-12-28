@@ -1,9 +1,11 @@
 // npm run once -- --chat new                              play it without a kill
 // npm run once -- --chat new --at 12 --when before        kill at write 12
 // npm run once -- --chat new --label "rename tasks.json" --nth 1 --when before
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { positiveInteger } from './args.ts';
 import { CHATS } from './chats/index.ts';
 import { playOnce, writesOf } from './play.ts';
 import { RULES } from './rules.ts';
@@ -13,10 +15,12 @@ const { values: o } = parseArgs({ options: { chat: { type: 'string', default: 'n
 const chat = CHATS.find((c) => c.name === o.chat);
 if (!chat) throw new Error(`No chat "${o.chat}". There are: ${CHATS.map((c) => c.name).join(', ')}`);
 if (o.when !== 'before' && o.when !== 'after') throw new Error('--when is "before" or "after"');
-const kill: KillAt | null = o.label ? { label: o.label, nth: Number(o.nth), when: o.when } : o.at ? { at: Number(o.at), when: o.when } : null;
+const kill: KillAt | null = o.label ? { label: o.label, nth: positiveInteger('--nth', o.nth), when: o.when } : o.at !== undefined ? { at: positiveInteger('--at', o.at), when: o.when } : null;
 
 const runs = path.join(path.dirname(fileURLToPath(import.meta.url)), '../runs');
-const dir = path.resolve(o.out ?? path.join(runs, 'once', chat.name, kill ? `${o.at ?? o.label!.replace(/\W+/g, '_') + `_${o.nth}`}-${o.when}` : 'no-kill'));
+const dir = path.resolve(o.out ?? path.join(runs, 'once', chat.name, kill ? `${'at' in kill ? kill.at : `${kill.label.replace(/\W+/g, '_')}_${kill.nth}`}-${kill.when}` : 'no-kill'));
+// Its own folder under runs/once is replaced on every run. A folder given with --out is never emptied.
+if (!o.out) fs.rmSync(dir, { recursive: true, force: true });
 const r = await playOnce(chat, dir, kill);
 
 if (!kill) for (const w of writesOf(dir)) console.log(`${String(w.n).padStart(4)}  ${w.label}  #${w.nth}`);

@@ -21,7 +21,7 @@ Ten more kill points broke only rule 7: the agent remembers an answer that the c
 
 **These counts are not likelihoods.** See "What it does not tell you" below. The full results are in [results/](results).
 
-The lost new chat is reported to Dreamshift as [#8627](https://github.com/dreamshiftdev/dreamshift/issues/8627).
+The lost new chat is reported to Dreamshift as [#8627](https://github.com/dreamshiftdev/dreamshift/issues/8627). That report names a newer version, `60cf21f` (28 December 2026): there the lost new chat was reproduced with [docs/repro.sh](docs/repro.sh), 3 times out of 3. The full sweeps and the results page are from `869c0cf` only.
 
 Killpoint also tested a fix. Saving a new chat at once looked like enough, but the sweep then found the first message in the chat twice, because the restart sends it again. With [both changes](docs/keep-new-chat.patch) all 56 kill points of "New chat" are green.
 
@@ -37,11 +37,12 @@ npm install
 npm run once -- --chat new                                  # no kill: lists every save
 npm run once -- --chat new --at 25 --when before            # kill just before save 25
 npm run sweep -- --jobs 4 --name first                      # every save, before and after
+npm run sweep -- --jobs 4 --name second                     # the same again, to see if the results agree
 npm run compare -- runs/first/summary.json runs/second/summary.json
 npm test
 ```
 
-`DREAMSHIFT_DIR` points to a checkout somewhere else. Every server gets its own home, data folder and port, and everything that would send something out is switched off. Your own Dreamshift is not touched. A sweep of all six chats is about 600 kills: 15 minutes with `--jobs 8` on 4 cores.
+`DREAMSHIFT_DIR` points to a checkout somewhere else. Every server gets its own home, data folder and port, and everything that would send something out is switched off. Your own Dreamshift is not touched. `--out` puts a single run in a folder of your choice, which must be new or empty. A sweep of all six chats is about 600 kills: 15 minutes with `--jobs 8` on 4 cores.
 
 ## How it works
 
@@ -87,6 +88,6 @@ cd web && npm install && npm run dev
 
 - [docs/repro.sh](docs/repro.sh): the two main results with only `curl` and `kill -9`
 - [docs/WHAT_BROKE.md](docs/WHAT_BROKE.md): what went wrong while building this
-- [docs/EXPLAIN.md](docs/EXPLAIN.md): a guided read of the code
+- [docs/EXPLAIN.md](docs/EXPLAIN.md): how it works in detail, and why
 
 The idea of killing a system on purpose and verifying what is left comes from [Valkyrie](https://github.com/aaryaa-e13/valkyrie-telemetry-pipeline).
