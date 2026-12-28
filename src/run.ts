@@ -18,9 +18,10 @@ if (o.when !== 'before' && o.when !== 'after') throw new Error('--when is "befor
 const kill: KillAt | null = o.label ? { label: o.label, nth: positiveInteger('--nth', o.nth), when: o.when } : o.at !== undefined ? { at: positiveInteger('--at', o.at), when: o.when } : null;
 
 const runs = path.join(path.dirname(fileURLToPath(import.meta.url)), '../runs');
+if (o.out !== undefined && !o.out.trim()) throw new Error('--out needs a folder name');
 const dir = path.resolve(o.out ?? path.join(runs, 'once', chat.name, kill ? `${'at' in kill ? kill.at : `${kill.label.replace(/\W+/g, '_')}_${kill.nth}`}-${kill.when}` : 'no-kill'));
 // Its own folder under runs/once is replaced on every run. A folder given with --out is never emptied.
-if (!o.out) fs.rmSync(dir, { recursive: true, force: true });
+if (o.out === undefined) fs.rmSync(dir, { recursive: true, force: true });
 const r = await playOnce(chat, dir, kill);
 
 if (!kill) for (const w of writesOf(dir)) console.log(`${String(w.n).padStart(4)}  ${w.label}  #${w.nth}`);
